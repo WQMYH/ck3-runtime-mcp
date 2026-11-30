@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "tests": [{
+    "id": "runtime.example.prestige", "entry_code": 1,
+    "effect": "ck3rt_example_prestige_effect",
+    "parameters": {"amount": {"type": "number", "min": 1, "max": 100}},
+    "assertions": [
+      {"field": "prestige", "op": "delta_eq", "parameter": "amount"},
+      {"field": "game_date", "op": "unchanged"}
+    ]
+  }]
+}

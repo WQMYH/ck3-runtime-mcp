@@ -1,0 +1,206 @@
+ck3rt_mod_test_prepare_effect = {
+    set_variable = { name = ck3rt_mod_valid value = 0 }
+    set_variable = { name = ck3rt_mod_error value = 11 }
+    set_variable = { name = ck3rt_mod_req_dispatch value = 0 }
+    set_variable = { name = ck3rt_mod_req_test value = 0 }
+    if = { limit = { exists = global_var:ck3rt_wire_dispatch exists = global_var:ck3rt_wire_test }
+        set_variable = { name = ck3rt_mod_req_dispatch value = global_var:ck3rt_wire_dispatch }
+        set_variable = { name = ck3rt_mod_req_test value = global_var:ck3rt_wire_test }
+        set_global_variable = { name = ck3rt_diag_enter_dispatch value = global_var:ck3rt_wire_dispatch }
+        set_global_variable = { name = ck3rt_diag_enter_test value = global_var:ck3rt_wire_test }
+        if = { limit = { var:ck3rt_mod_req_dispatch = 2 }
+            set_variable = { name = ck3rt_mod_error value = 10 }
+        }
+        if = { limit = { var:ck3rt_mod_req_test = 1 }
+            if = { limit = { var:ck3rt_mod_req_dispatch = 2 }
+                set_variable = { name = ck3rt_mod_error value = 12 }
+            }
+        set_variable = { name = ck3rt_mod_req_p_amount value = 0 }
+        if = { limit = { var:ck3rt_mod_req_test = 1 exists = global_var:ck3rt_wire_p_amount }
+            set_variable = { name = ck3rt_mod_req_p_amount value = global_var:ck3rt_wire_p_amount }
+            set_global_variable = { name = ck3rt_diag_enter_p_amount value = global_var:ck3rt_wire_p_amount }
+        }
+        if = { limit = { var:ck3rt_mod_req_dispatch = 2 var:ck3rt_mod_req_test = 1 exists = global_var:ck3rt_wire_p_amount var:ck3rt_mod_req_p_amount >= 1 var:ck3rt_mod_req_p_amount <= 100 }
+            set_variable = { name = ck3rt_mod_valid value = 1 }
+            set_variable = { name = ck3rt_mod_error value = 0 }
+        }
+        }
+        if = { limit = { var:ck3rt_mod_req_test = 2 }
+            if = { limit = { var:ck3rt_mod_req_dispatch = 2 }
+                set_variable = { name = ck3rt_mod_error value = 12 }
+            }
+        if = { limit = { var:ck3rt_mod_req_dispatch = 2 var:ck3rt_mod_req_test = 2 }
+            set_variable = { name = ck3rt_mod_valid value = 1 }
+            set_variable = { name = ck3rt_mod_error value = 0 }
+        }
+        }
+        if = { limit = { var:ck3rt_mod_req_test = 3 }
+            if = { limit = { var:ck3rt_mod_req_dispatch = 2 }
+                set_variable = { name = ck3rt_mod_error value = 12 }
+            }
+        if = { limit = { var:ck3rt_mod_req_dispatch = 2 var:ck3rt_mod_req_test = 3 }
+            set_variable = { name = ck3rt_mod_valid value = 1 }
+            set_variable = { name = ck3rt_mod_error value = 0 }
+        }
+        }
+        if = { limit = { var:ck3rt_mod_req_test = 4 }
+            if = { limit = { var:ck3rt_mod_req_dispatch = 2 }
+                set_variable = { name = ck3rt_mod_error value = 15 }
+            }
+        if = { limit = { var:ck3rt_mod_req_dispatch = 2 var:ck3rt_mod_req_test = 4 exists = global_var:ck3rt_wire_checkpoint_save exists = global_var:ck3rt_wire_checkpoint_load exists = global_var:ck3rt_wire_checkpoint_request exists = global_var:ck3rt_checkpoint_epoch exists = global_var:ck3rt_checkpoint_req exists = global_var:ck3rt_checkpoint_marker global_var:ck3rt_checkpoint_epoch = global_var:ck3rt_wire_epoch global_var:ck3rt_checkpoint_req = global_var:ck3rt_wire_checkpoint_save global_var:ck3rt_checkpoint_marker = 1 global_var:ck3rt_wire_checkpoint_load > global_var:ck3rt_wire_checkpoint_save global_var:ck3rt_wire_checkpoint_load < global_var:ck3rt_wire_id global_var:ck3rt_wire_checkpoint_request = global_var:ck3rt_wire_id }
+            set_variable = { name = ck3rt_mod_valid value = 1 }
+            set_variable = { name = ck3rt_mod_error value = 0 }
+        }
+        }
+        if = { limit = { var:ck3rt_mod_req_test = 5 }
+            if = { limit = { var:ck3rt_mod_req_dispatch = 2 }
+                set_variable = { name = ck3rt_mod_error value = 15 }
+            }
+        if = { limit = { var:ck3rt_mod_req_dispatch = 2 var:ck3rt_mod_req_test = 5 exists = global_var:ck3rt_wire_checkpoint_save exists = global_var:ck3rt_wire_checkpoint_load exists = global_var:ck3rt_wire_checkpoint_request exists = global_var:ck3rt_checkpoint_epoch exists = global_var:ck3rt_checkpoint_req exists = global_var:ck3rt_checkpoint_marker global_var:ck3rt_checkpoint_epoch = global_var:ck3rt_wire_epoch global_var:ck3rt_checkpoint_req = global_var:ck3rt_wire_checkpoint_save global_var:ck3rt_checkpoint_marker = 1 global_var:ck3rt_wire_checkpoint_load > global_var:ck3rt_wire_checkpoint_save global_var:ck3rt_wire_checkpoint_load < global_var:ck3rt_wire_id global_var:ck3rt_wire_checkpoint_request = global_var:ck3rt_wire_id }
+            set_variable = { name = ck3rt_mod_valid value = 1 }
+            set_variable = { name = ck3rt_mod_error value = 0 }
+        }
+        }
+    }
+}
+
+ck3rt_mod_test_same_payload_effect = {
+    set_variable = { name = ck3rt_mod_same value = 0 }
+    if = { limit = { var:ck3rt_mod_req_dispatch = var:ck3rt_mod_last_dispatch var:ck3rt_mod_req_test = 1 var:ck3rt_mod_req_test = var:ck3rt_mod_last_test var:ck3rt_mod_req_p_amount = var:ck3rt_mod_last_p_amount }
+        set_variable = { name = ck3rt_mod_same value = 1 }
+    }
+    if = { limit = { var:ck3rt_mod_req_dispatch = var:ck3rt_mod_last_dispatch var:ck3rt_mod_req_test = 2 var:ck3rt_mod_req_test = var:ck3rt_mod_last_test }
+        set_variable = { name = ck3rt_mod_same value = 1 }
+    }
+    if = { limit = { var:ck3rt_mod_req_dispatch = var:ck3rt_mod_last_dispatch var:ck3rt_mod_req_test = 3 var:ck3rt_mod_req_test = var:ck3rt_mod_last_test }
+        set_variable = { name = ck3rt_mod_same value = 1 }
+    }
+    if = { limit = { var:ck3rt_mod_req_dispatch = var:ck3rt_mod_last_dispatch var:ck3rt_mod_req_test = 4 var:ck3rt_mod_req_test = var:ck3rt_mod_last_test }
+        set_variable = { name = ck3rt_mod_same value = 1 }
+    }
+    if = { limit = { var:ck3rt_mod_req_dispatch = var:ck3rt_mod_last_dispatch var:ck3rt_mod_req_test = 5 var:ck3rt_mod_req_test = var:ck3rt_mod_last_test }
+        set_variable = { name = ck3rt_mod_same value = 1 }
+    }
+}
+
+ck3rt_mod_test_execute_effect = {
+    set_variable = { name = ck3rt_mod_last_dispatch value = var:ck3rt_mod_req_dispatch }
+    set_variable = { name = ck3rt_mod_last_test value = var:ck3rt_mod_req_test }
+    set_variable = { name = ck3rt_last_result value = 8 }
+    set_variable = { name = ck3rt_mod_returned value = 0 }
+    if = { limit = { var:ck3rt_mod_req_test = 1 }
+        set_variable = { name = ck3rt_mod_last_p_amount value = var:ck3rt_mod_req_p_amount }
+        if = { limit = { var:ck3rt_actor_valid = 1 var:ck3rt_mod_valid = 1 }
+            ck3rt_example_prestige_effect = { amount = var:ck3rt_mod_req_p_amount }
+            if = { limit = { var:ck3rt_mod_returned = 1 }
+                set_variable = { name = ck3rt_last_result value = 7 }
+            }
+            else = { set_variable = { name = ck3rt_mod_error value = 14 } }
+        }
+        else_if = { limit = { var:ck3rt_actor_valid = 0 }
+            set_variable = { name = ck3rt_mod_error value = 13 }
+        }
+    }
+    if = { limit = { var:ck3rt_mod_req_test = 2 }
+        if = { limit = { var:ck3rt_actor_valid = 1 var:ck3rt_mod_valid = 1 }
+            yu_runtime_inspect_effect = yes
+            if = { limit = { var:ck3rt_mod_returned = 1 }
+                set_variable = { name = ck3rt_last_result value = 7 }
+            }
+            else = { set_variable = { name = ck3rt_mod_error value = 14 } }
+        }
+        else_if = { limit = { var:ck3rt_actor_valid = 0 }
+            set_variable = { name = ck3rt_mod_error value = 13 }
+        }
+    }
+    if = { limit = { var:ck3rt_mod_req_test = 3 }
+        if = { limit = { var:ck3rt_actor_valid = 1 var:ck3rt_mod_valid = 1 }
+            yu_runtime_census_effect = yes
+            if = { limit = { var:ck3rt_mod_returned = 1 }
+                set_variable = { name = ck3rt_last_result value = 7 }
+            }
+            else = { set_variable = { name = ck3rt_mod_error value = 14 } }
+        }
+        else_if = { limit = { var:ck3rt_actor_valid = 0 }
+            set_variable = { name = ck3rt_mod_error value = 13 }
+        }
+    }
+    if = { limit = { var:ck3rt_mod_req_test = 4 }
+        if = { limit = { var:ck3rt_actor_valid = 1 var:ck3rt_mod_valid = 1 }
+            yu_runtime_schedule_cheng_effect = yes
+            if = { limit = { var:ck3rt_mod_returned = 1 }
+                set_variable = { name = ck3rt_last_result value = 7 }
+            }
+            else = { set_variable = { name = ck3rt_mod_error value = 14 } }
+        }
+        else_if = { limit = { var:ck3rt_actor_valid = 0 }
+            set_variable = { name = ck3rt_mod_error value = 13 }
+        }
+    }
+    if = { limit = { var:ck3rt_mod_req_test = 5 }
+        if = { limit = { var:ck3rt_actor_valid = 1 var:ck3rt_mod_valid = 1 }
+            yu_runtime_schedule_crown_effect = yes
+            if = { limit = { var:ck3rt_mod_returned = 1 }
+                set_variable = { name = ck3rt_last_result value = 7 }
+            }
+            else = { set_variable = { name = ck3rt_mod_error value = 14 } }
+        }
+        else_if = { limit = { var:ck3rt_actor_valid = 0 }
+            set_variable = { name = ck3rt_mod_error value = 13 }
+        }
+    }
+    set_variable = { name = ck3rt_mod_last_error value = var:ck3rt_mod_error }
+    set_variable = { name = ck3rt_terminal value = 1 }
+    ck3rt_mod_test_emit_terminal_effect = yes
+}
+
+ck3rt_mod_test_emit_terminal_effect = {
+    if = { limit = { var:ck3rt_mod_last_test = 1 }
+        if = { limit = { var:ck3rt_last_result = 7 }
+            debug_log = "ck3rt_mod_complete_1_line"
+        }
+        else_if = { limit = { var:ck3rt_mod_last_error = 14 }
+            debug_log = "ck3rt_mod_unconfirmed_1_line"
+        }
+        else = { debug_log = "ck3rt_mod_reject_1_line" }
+    }
+    if = { limit = { var:ck3rt_mod_last_test = 2 }
+        if = { limit = { var:ck3rt_last_result = 7 }
+            debug_log = "ck3rt_mod_complete_2_line"
+        }
+        else_if = { limit = { var:ck3rt_mod_last_error = 14 }
+            debug_log = "ck3rt_mod_unconfirmed_2_line"
+        }
+        else = { debug_log = "ck3rt_mod_reject_2_line" }
+    }
+    if = { limit = { var:ck3rt_mod_last_test = 3 }
+        if = { limit = { var:ck3rt_last_result = 7 }
+            debug_log = "ck3rt_mod_complete_3_line"
+        }
+        else_if = { limit = { var:ck3rt_mod_last_error = 14 }
+            debug_log = "ck3rt_mod_unconfirmed_3_line"
+        }
+        else = { debug_log = "ck3rt_mod_reject_3_line" }
+    }
+    if = { limit = { var:ck3rt_mod_last_test = 4 }
+        if = { limit = { var:ck3rt_last_result = 7 }
+            debug_log = "ck3rt_mod_complete_4_line"
+        }
+        else_if = { limit = { var:ck3rt_mod_last_error = 14 }
+            debug_log = "ck3rt_mod_unconfirmed_4_line"
+        }
+        else = { debug_log = "ck3rt_mod_reject_4_line" }
+    }
+    if = { limit = { var:ck3rt_mod_last_test = 5 }
+        if = { limit = { var:ck3rt_last_result = 7 }
+            debug_log = "ck3rt_mod_complete_5_line"
+        }
+        else_if = { limit = { var:ck3rt_mod_last_error = 14 }
+            debug_log = "ck3rt_mod_unconfirmed_5_line"
+        }
+        else = { debug_log = "ck3rt_mod_reject_5_line" }
+    }
+    if = { limit = { NOT = { OR = { var:ck3rt_mod_last_test = 1 var:ck3rt_mod_last_test = 2 var:ck3rt_mod_last_test = 3 var:ck3rt_mod_last_test = 4 var:ck3rt_mod_last_test = 5 } } }
+        debug_log = "ck3rt_mod_unknown_line"
+    }
+}

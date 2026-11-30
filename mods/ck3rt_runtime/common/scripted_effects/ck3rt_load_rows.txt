@@ -1,0 +1,288 @@
+ck3rt_load_row_0000_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_0000_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_0001_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_0001_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_0010_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_0010_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_0011_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_0011_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_0100_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_0100_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_0101_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_0101_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_0110_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_0110_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_0111_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_0111_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_1000_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_1000_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_1001_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_1001_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_1010_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_1010_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_1011_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_1011_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_1100_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_1100_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_1101_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_1101_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_1110_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_1110_line"
+            }
+        }
+    }
+}
+ck3rt_load_row_1111_effect = {
+    if = { limit = { exists = global_var:ck3rt_gui_actor
+        global_var:ck3rt_gui_op = 8 global_var:ck3rt_native_recipe = 1
+        global_var:ck3rt_checkpoint_marker = 2
+        OR = { global_var:ck3rt_load_stage = 1 global_var:ck3rt_load_stage = 12 } }
+        global_var:ck3rt_gui_actor = {
+            if = { limit = { var:ck3rt_bound_epoch = global_var:ck3rt_gui_epoch }
+                set_global_variable = { name = ck3rt_load_report_index value = $index$ }
+                set_global_variable = { name = ck3rt_load_report_count value = $count$ }
+                set_global_variable = { name = ck3rt_load_report_scan value = 0 }
+                if = { limit = { global_var:ck3rt_load_stage = 12 }
+                    set_global_variable = { name = ck3rt_load_report_scan value = 1 }
+                }
+                debug_log = "ck3rt_load_row_1111_line"
+            }
+        }
+    }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "purpose": "Exact locally supplied instrumented GUI inputs used by the retained v18 material producer",
+  "tested_runtime": "runtime-core-v18",
+  "tested_game": "1.20.1.2",
+  "tested_steam_build": "26046173",
+  "distribution": "Game GUI bytes are not included",
+  "files": [
+    {
+      "path": "gui/hud.gui",
+      "bytes": 235816,
+      "sha256": "0ba741acf87a91cabc211a9f9a08abddb8c076cce49e8494d70b541352399442"
+    },
+    {
+      "path": "gui/console.gui",
+      "bytes": 24878,
+      "sha256": "658d3d11e7a869bb0691696096f4926df8a39312f63820852265c1032b0770f1"
+    },
+    {
+      "path": "gui/frontend_ingame_menu.gui",
+      "bytes": 143749,
+      "sha256": "30d1fe9b3558d9235fd2b29fe357d9675e2d855e249b1f62a7350799beff2922"
+    },
+    {
+      "path": "gui/frontend_load.gui",
+      "bytes": 17537,
+      "sha256": "b66f1e79de77d0c3af94e8ca405aead88034843325cd0085a305039b8d460aba"
+    },
+    {
+      "path": "gui/window_save_game.gui",
+      "bytes": 30224,
+      "sha256": "6a8119658bd09735d4a254be8f5c28a34efa3be1a1720b1f659096e1c5e6c692"
+    },
+    {
+      "path": "gui/event_windows/character_event.gui",
+      "bytes": 44435,
+      "sha256": "d7123f674f233353de59485b799e1c8a0297c829ede2ddc01ba27b5568af8c4f"
+    }
+  ]
+}

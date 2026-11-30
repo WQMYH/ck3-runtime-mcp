@@ -1,0 +1,42 @@
+﻿ck3rt_request_consume_gui = {
+    scope = character
+    is_valid = { exists = root }
+    effect = {
+        # This scope comes from GUI GetPlayer.MakeScope, never from the run file.
+        if = {
+            limit = {
+                global_var:ck3rt_wire_ready = 1
+                exists = global_var:ck3rt_wire_epoch
+                exists = global_var:ck3rt_wire_id
+                exists = global_var:ck3rt_wire_action
+                exists = global_var:ck3rt_wire_actor_hi
+                exists = global_var:ck3rt_wire_actor_lo
+            }
+            # Request-correlated entry evidence, before localization/logging or consumption.
+            set_global_variable = { name = ck3rt_diag_enter_epoch value = global_var:ck3rt_wire_epoch }
+            set_global_variable = { name = ck3rt_diag_enter_id value = global_var:ck3rt_wire_id }
+            set_global_variable = { name = ck3rt_diag_enter_action value = global_var:ck3rt_wire_action }
+            set_global_variable = { name = ck3rt_diag_enter_actor_hi value = global_var:ck3rt_wire_actor_hi }
+            set_global_variable = { name = ck3rt_diag_enter_actor_lo value = global_var:ck3rt_wire_actor_lo }
+            set_global_variable = { name = ck3rt_diag_root value = this }
+            ck3rt_pulse_effect = yes
+            set_variable = { name = ck3rt_req_epoch value = global_var:ck3rt_wire_epoch }
+            set_variable = { name = ck3rt_req_id value = global_var:ck3rt_wire_id }
+            set_variable = { name = ck3rt_action value = global_var:ck3rt_wire_action }
+            set_variable = { name = ck3rt_req_actor_hi value = global_var:ck3rt_wire_actor_hi }
+            set_variable = { name = ck3rt_req_actor_lo value = global_var:ck3rt_wire_actor_lo }
+            set_variable = { name = ck3rt_actor_valid value = 0 }
+            if = {
+                limit = {
+                    OR = { var:ck3rt_action = 1 var:ck3rt_action = 3 }
+                    exists = global_var:ck3rt_wire_actor
+                    this = global_var:ck3rt_wire_actor
+                }
+                set_variable = { name = ck3rt_actor_valid value = 1 }
+            }
+            remove_global_variable = ck3rt_wire_ready
+            ck3rt_consume_effect = yes
+        }
+        else = { ck3rt_pulse_effect = yes }
+    }
+}

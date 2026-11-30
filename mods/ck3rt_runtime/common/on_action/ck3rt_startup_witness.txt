@@ -1,0 +1,26 @@
+# Temporary startup diagnostic; Main owns its later removal.
+# Extend engine hooks without replacing their effects or triggers.
+on_game_start = {
+    on_actions = { ck3rt_startup_witness_game_start }
+}
+
+on_game_start_after_lobby = {
+    on_actions = { ck3rt_startup_witness_after_lobby }
+}
+
+ck3rt_startup_witness_game_start = {
+    effect = {
+        debug_log = "ck3diag> v=1 stage=game_start phase=begin"
+        debug_log = "ck3diag> v=1 stage=game_start phase=end"
+    }
+}
+
+ck3rt_startup_witness_after_lobby = {
+    effect = {
+        debug_log = "ck3diag> v=1 stage=after_lobby phase=begin"
+        every_player = {
+            debug_log = "ck3diag> v=1 stage=after_lobby phase=player"
+        }
+        debug_log = "ck3diag> v=1 stage=after_lobby phase=end"
+    }
+}

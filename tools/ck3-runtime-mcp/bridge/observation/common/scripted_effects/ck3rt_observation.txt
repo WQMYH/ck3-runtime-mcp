@@ -1,0 +1,21 @@
+# T2: player-scope facts for a completed, explicitly requested T1 probe.
+# The T1 action=0 branch must call this before its complete marker.
+ck3rt_emit_observation_effect = {
+    set_global_variable = { name = ck3rt_obs_root value = this }
+    set_variable = { name = ck3rt_obs_gold value = gold }
+    set_variable = { name = ck3rt_obs_prestige value = prestige }
+    set_variable = { name = ck3rt_obs_invite_active value = 0 }
+    if = {
+        limit = { has_character_flag = invite_knights_decision_active }
+        set_variable = { name = ck3rt_obs_invite_active value = 1 }
+    }
+    set_variable = { name = ck3rt_obs_countdown_present value = 0 }
+    set_variable = { name = ck3rt_obs_countdown value = 0 }
+    if = {
+        limit = { exists = var:number_of_invite_knights_countdown }
+        set_variable = { name = ck3rt_obs_countdown_present value = 1 }
+        set_variable = { name = ck3rt_obs_countdown value = var:number_of_invite_knights_countdown }
+    }
+    debug_log = "ck3rt_obs_state_line"
+    debug_log_date = yes
+}

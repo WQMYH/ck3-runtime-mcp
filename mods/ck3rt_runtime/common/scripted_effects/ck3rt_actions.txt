@@ -1,0 +1,21 @@
+﻿# T1 must call this in the bound local player character scope, after request checks.
+# ck3rt_entry_invoked: 0 = refused; 1 = engine entry invoked, not a consequence check.
+ck3rt_invite_knights_effect = {
+    set_variable = { name = ck3rt_entry_invoked value = 0 }
+    if = {
+        limit = {
+            is_ai = no
+            is_landless_adventurer = no
+            max_number_of_knights > 0
+            can_execute_decision = invite_knights_decision
+        }
+        execute_decision = invite_knights_decision
+        set_variable = { name = ck3rt_entry_invoked value = 1 }
+    }
+}
+
+# Dedicated development-fixture example; the marker is inside the real entry.
+ck3rt_example_prestige_effect = {
+    add_prestige = $amount$
+    set_variable = { name = ck3rt_mod_returned value = 1 }
+}

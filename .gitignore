@@ -22,3 +22,4 @@ runs/
 config.local.*
 mods/ck3rt_runtime/gui/
 mods/ck3rt_runtime/.gui-inputs-*/
+.ruff_cache/

@@ -69,3 +69,32 @@ requires a pre-existing hosted CI run, which would deadlock initial publication.
 The checker and hook structure were adapted from an existing repository-owned
 publication gate. The original source and its hashes are retained in private
 release preparation evidence; they are not shipped as public repository files.
+
+
+## pre-commit
+
+The same content-only tree check also runs in the shared pre-commit hook set, so
+`pre-commit run --all-files` and `.github/workflows/pre-commit.yml` cover the
+publication rules together with ordinary file checks.
+
+Install and run:
+
+```sh
+pre-commit install
+pre-commit run --all-files
+```
+
+This hook set is complementary to `.githooks` and
+`.github/workflows/publication.yml`. Those files are unchanged.
+
+- pre-commit: shared file checks, a narrow ruff rule set, and the tree-level
+  publication check (`python -B tools/check_git_publication.py tree HEAD`).
+- `.githooks`: staged-blob and outgoing-history publication guards, including
+  local human-review evidence. They run when `core.hooksPath` is set to
+  `.githooks`.
+- `publication.yml`: the hosted content-only tree check.
+
+Setting `core.hooksPath` replaces Git's default hook directory, so hooks
+installed by `pre-commit install` will not run. Use `pre-commit run --all-files`
+for this hook set, and keep `.githooks` for the commit and push publication
+guards.

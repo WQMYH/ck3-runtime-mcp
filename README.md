@@ -88,6 +88,8 @@ custody decision.
 
 The project code is MIT, with retained AGI-CK3 notices described in
 `THIRD_PARTY_NOTICES.md`. See `docs/publication.md` for staged-blob, outgoing
-history and CI checks. Private review evidence, profiles, game inputs, saves,
-logs, credentials, environments and local acceptance data remain outside the
-public candidate tree.
+history and CI checks. Shared local hooks live in `.pre-commit-config.yaml`;
+run `pre-commit run --all-files` to execute the same checks as
+`.github/workflows/pre-commit.yml`. Private review evidence, profiles, game
+inputs, saves, logs, credentials, environments and local acceptance data
+remain outside the public candidate tree.
